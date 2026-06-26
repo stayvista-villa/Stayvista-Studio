@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StayVista Pro · Content Studio</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            outfit: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            gold: {
+              50: '#FAF6ED',
+              100: '#F3EAD5',
+              200: '#E7D5AC',
+              300: '#DBBF82',
+              400: '#CFA959',
+              500: '#C8A96E', // brand primary
+              600: '#B28E4D',
+              700: '#8E6F36',
+              800: '#6A5023',
+              900: '#473314',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="text-zinc-100 min-h-screen selection:bg-gold-500/30 selection:text-gold-100 flex flex-col bg-[#0a0a0a]">
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-container" class="flex-1 flex flex-col items-center justify-center min-h-screen px-4">
+    <div
+      class="max-w-md w-full bg-zinc-950/85 border border-zinc-850 rounded-3xl p-10 text-center shadow-2xl relative overflow-hidden backdrop-blur-md">
+      <!-- Glow effects -->
+      <div class="absolute -top-24 -left-24 w-48 h-48 bg-gold-500/10 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-gold-600/10 rounded-full blur-3xl"></div>
+
+      <div class="mb-8">
+        <span
+          class="text-gold-500 font-outfit font-extrabold text-2xl tracking-widest bg-gradient-to-r from-gold-400 to-gold-600 bg-clip-text text-transparent">STAYVISTA
+          PRO</span>
+        <p class="text-xs uppercase font-bold tracking-widest text-zinc-500 mt-2">Content Production Studio</p>
+      </div>
+
+      <h2 class="text-2xl font-outfit font-bold text-white mb-3 tracking-tight">Welcome</h2>
+      <p class="text-zinc-500 text-sm mb-6 leading-relaxed">Sign in to orchestrate luxury marketing reels, carousels,
+        and visual campaigns.</p>
+
+      <!-- Email Login -->
+      <div class="mb-4 text-left">
+        <input id="login-email" type="email" placeholder="name@stayvista.com"
+          class="w-full bg-zinc-900/60 border border-zinc-850 rounded-xl px-5 py-4 text-[#F5EFE4] placeholder-[#F5EFE4]/30 focus:outline-none focus:border-gold-500/70 focus:ring-1 focus:ring-gold-500/20 transition duration-300" />
+      </div>
+
+      <button id="login-btn" onclick="signInWithEmail()"
+        class="w-full py-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-black font-bold tracking-wide shadow-lg shadow-gold-900/10 hover:from-gold-400 hover:to-gold-500 transform hover:-translate-y-0.5 active:translate-y-0 transition duration-300 flex items-center justify-center gap-2">
+        Sign In
+      </button>
+
+      <div id="login-error"
+        class="hidden mt-6 bg-red-950/20 border border-red-900/30 text-red-400 text-xs px-4 py-3 rounded-xl text-center">
+      </div>
+
+
+    </div>
+  </div>
+
+  <!-- MAIN APP CONTAINER -->
+  <div id="app-container" class="hidden flex-col min-h-screen">
+
+    <!-- NAVBAR -->
+    <nav
+      class="border-b border-zinc-900 bg-black/40 backdrop-blur-md sticky top-0 z-50 px-8 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span
+          class="text-gold-500 font-outfit font-extrabold text-lg tracking-widest bg-gradient-to-r from-gold-400 to-gold-600 bg-clip-text text-transparent">STAYVISTA
+          PRO</span>
+        <span
+          class="text-[9px] uppercase font-bold tracking-widest text-zinc-500 border border-zinc-800 px-1.5 py-0.5 rounded-md">Studio</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <div id="usage-container"
+          class="hidden text-xs font-semibold tracking-wider text-zinc-400 bg-zinc-900/60 border border-zinc-800 rounded-full px-4 py-1.5 backdrop-blur-sm">
+          Usage: <span id="usage-count" class="text-gold-500 font-bold">0</span>/5 this month
+        </div>
+        <button id="signout-btn" onclick="signOut()"
+          class="text-xs font-bold tracking-wider text-zinc-400 hover:text-white bg-zinc-900/60 border border-zinc-800 rounded-full px-4 py-1.5 hover:border-zinc-700 transition duration-300">
+          Sign Out
+        </button>
+      </div>
+    </nav>
+
+    <main class="max-w-4xl w-full mx-auto px-6 py-10 flex-1 flex flex-col justify-start">
+
+      <!-- STEPS TIMELINE -->
+      <div
+        class="mb-12 flex justify-between items-center max-w-xl w-full mx-auto text-[10px] font-bold text-zinc-500 uppercase tracking-widest px-4">
+        <div id="timeline-step-1" class="text-gold-500 transition-all duration-300 flex items-center gap-2">
+          <span
+            class="w-6 h-6 rounded-full border border-gold-500 flex items-center justify-center bg-gold-500/10 text-gold-400 font-outfit text-xs">1</span>
+          Property
+        </div>
+        <div class="h-[1px] flex-1 bg-zinc-800/80 mx-4" id="timeline-line-1"></div>
+        <div id="timeline-step-2" class="transition-all duration-300 flex items-center gap-2">
+          <span
+            class="w-6 h-6 rounded-full border border-zinc-800 flex items-center justify-center font-outfit text-xs text-zinc-500">2</span>
+          Configure
+        </div>
+        <div class="h-[1px] flex-1 bg-zinc-800/80 mx-4" id="timeline-line-2"></div>
+        <div id="timeline-step-3" class="transition-all duration-300 flex items-center gap-2">
+          <span
+            class="w-6 h-6 rounded-full border border-zinc-800 flex items-center justify-center font-outfit text-xs text-zinc-500">3</span>
+          Assembly
+        </div>
+        <div class="h-[1px] flex-1 bg-zinc-800/80 mx-4" id="timeline-line-3"></div>
+        <div id="timeline-step-4" class="transition-all duration-300 flex items-center gap-2">
+          <span
+            class="w-6 h-6 rounded-full border border-zinc-800 flex items-center justify-center font-outfit text-xs text-zinc-500">4</span>
+          Export
+        </div>
+      </div>
+
+      <!-- STEP 1: PROPERTY SELECTION -->
+      <div id="step-1" class="step transition-all duration-300">
+        <h1 class="text-3xl font-outfit font-extrabold mb-1 tracking-tight text-white">Select a property</h1>
+        <p class="text-zinc-500 text-sm mb-8">Choose a luxury villa to generate campaign content</p>
+
+        <!-- Search -->
+        <div class="relative mb-6">
+          <input id="property-search" type="text" placeholder="Search by name, city or ID..."
+            class="w-full bg-zinc-900/60 border border-zinc-850 rounded-xl px-5 py-4 text-[#F5EFE4] placeholder-[#F5EFE4]/30 focus:outline-none focus:border-gold-500/70 focus:ring-1 focus:ring-gold-500/20 transition duration-300"
+            oninput="filterProperties(this.value)" onfocus="showDropdown(); this.select();" />
+          <div id="property-loading" class="hidden absolute right-5 top-1/2 -translate-y-1/2">
+            <div class="w-5 h-5 border-2 border-gold-500 border-t-transparent rounded-full animate-spin"></div>
+          </div>
+          <div id="property-dropdown"
+            class="hidden absolute z-50 w-full mt-2 glass-dropdown rounded-xl overflow-hidden shadow-2xl max-h-72 overflow-y-auto">
+            <div id="property-list"></div>
+          </div>
+        </div>
+
+        <!-- Property Card -->
+        <div id="property-card"
+          class="hidden glass-panel rounded-2xl p-6 mb-8 shadow-2xl relative overflow-hidden gold-glow">
+          <div class="flex items-start justify-between mb-4">
+            <div>
+              <h2 id="property-name" class="text-xl font-outfit font-bold text-white tracking-tight"></h2>
+              <p id="property-location" class="text-sm text-zinc-400 mt-1 flex items-center gap-1.5">
+                <span>📍</span> <span id="property-loc-text"></span>
+              </p>
+            </div>
+            <span id="property-brand"
+              class="text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full bg-gold-500/10 text-gold-400 border border-gold-500/20"></span>
+          </div>
+          <div class="flex gap-2.5 mb-4">
+            <span id="property-type"
+              class="text-xs px-3 py-1 rounded-full bg-zinc-900/80 border border-zinc-800 text-zinc-300 font-medium"></span>
+            <span id="property-size"
+              class="text-xs px-3 py-1 rounded-full bg-zinc-900/80 border border-zinc-800 text-zinc-300 font-medium"></span>
+          </div>
+          <p id="property-description" class="text-sm text-zinc-450 leading-relaxed mb-6"></p>
+          <div id="property-amenities" class="flex flex-wrap gap-2 mb-6"></div>
+          <div id="property-photos" class="flex gap-3 overflow-x-auto pb-2 -mx-2 px-2 scrollable-strip"></div>
+        </div>
+
+        <button id="step1-next" onclick="goToStep(2)" disabled
+          class="w-full py-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-black font-bold tracking-wide shadow-lg shadow-gold-900/20 hover:from-gold-400 hover:to-gold-500 transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-20 disabled:pointer-events-none transition duration-300">
+          Continue to Setup
+        </button>
+      </div>
+
+      <!-- STEP 2: PHOTOS + FORMAT + PROMPT -->
+      <div id="step-2" class="step hidden transition-all duration-300">
+        <button onclick="goToStep(1)"
+          class="text-xs font-bold tracking-wider text-zinc-500 hover:text-white mb-6 flex items-center gap-2 transition duration-200">
+          ← BACK TO PROPERTY
+        </button>
+
+        <!-- Property Summary -->
+        <div id="step2-property-summary"
+          class="flex items-center justify-between glass-panel rounded-xl px-5 py-4 mb-8">
+          <div>
+            <p id="step2-property-name" class="text-base font-outfit font-bold text-white"></p>
+            <p id="step2-property-location" class="text-xs text-zinc-400 mt-0.5"></p>
+          </div>
+          <span id="step2-property-brand"
+            class="text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-gold-500/10 text-gold-400 border border-gold-500/20"></span>
+        </div>
+
+        <!-- FORMAT SELECTION -->
+        <div class="mb-8">
+          <h2 class="text-base font-outfit font-bold text-white tracking-wide mb-3">Format</h2>
+          <div class="grid grid-cols-3 gap-4">
+            <button onclick="selectFormat('reel')" id="format-reel"
+              class="format-btn relative bg-zinc-900/40 border border-zinc-850 rounded-xl p-5 text-center transition gold-glow-hover">
+              <div
+                class="absolute top-3.5 right-3.5 w-4 h-4 rounded-full border border-zinc-700 flex items-center justify-center transition-all duration-300 indicator-ring">
+                <div class="w-2 h-2 rounded-full bg-transparent transition-all duration-300 indicator-dot"></div>
+              </div>
+              <div class="text-3xl mb-3">🎬</div>
+              <div class="text-sm font-bold text-zinc-200">Reel</div>
+              <div class="text-xs text-zinc-500 mt-1">Short video campaign</div>
+            </button>
+            <button onclick="selectFormat('carousel')" id="format-carousel"
+              class="format-btn relative bg-zinc-900/40 border border-zinc-850 rounded-xl p-5 text-center transition gold-glow-hover">
+              <div
+                class="absolute top-3.5 right-3.5 w-4 h-4 rounded-full border border-zinc-700 flex items-center justify-center transition-all duration-300 indicator-ring">
+                <div class="w-2 h-2 rounded-full bg-transparent transition-all duration-300 indicator-dot"></div>
+              </div>
+              <div class="text-3xl mb-3">🖼️</div>
+              <div class="text-sm font-bold text-zinc-200">Carousel</div>
+              <div class="text-xs text-zinc-500 mt-1">Multi-slide post</div>
+            </button>
+            <button onclick="selectFormat('static')" id="format-static"
+              class="format-btn relative bg-zinc-900/40 border border-zinc-850 rounded-xl p-5 text-center transition gold-glow-hover">
+              <div
+                class="absolute top-3.5 right-3.5 w-4 h-4 rounded-full border border-zinc-700 flex items-center justify-center transition-all duration-300 indicator-ring">
+                <div class="w-2 h-2 rounded-full bg-transparent transition-all duration-300 indicator-dot"></div>
+              </div>
+              <div class="text-3xl mb-3">📸</div>
+              <div class="text-sm font-bold text-zinc-200">Static Post</div>
+              <div class="text-xs text-zinc-500 mt-1">Single frame layout</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- PHOTO SELECTION -->
+        <div class="mb-8 border-t border-zinc-900 pt-6">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-base font-outfit font-bold text-white tracking-wide">Select Photos</h2>
+            <span id="selected-photos-count"
+              class="text-xs font-bold text-gold-400 bg-gold-500/10 border border-gold-500/20 px-2.5 py-1 rounded-full">0
+              selected</span>
+          </div>
+          <p class="text-xs text-zinc-500 mb-4">Choose the visual assets to construct your media sequence.</p>
+          <div id="photo-selection-grid" class="grid grid-cols-3 gap-3 md:grid-cols-4"></div>
+        </div>
+
+        <!-- Selected photos preview -->
+        <div id="selected-preview-section" class="hidden mb-8 border-t border-zinc-900 pt-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-3">Timeline Sequence</p>
+          <div id="selected-preview-strip" class="flex gap-3 overflow-x-auto pb-2 scrollable-strip"></div>
+        </div>
+
+        <!-- CAMPAIGN TYPE -->
+        <div class="mb-8 border-t border-zinc-900 pt-6">
+          <h2 class="text-base font-outfit font-bold text-white tracking-wide mb-3">Campaign Tone</h2>
+          <div class="grid grid-cols-2 gap-2.5 md:grid-cols-4">
+            <button onclick="selectCampaign('Luxury Stay')" id="campaign-luxury-stay"
+              class="campaign-btn bg-zinc-900/40 border border-zinc-850 text-zinc-350 rounded-xl px-3 py-3 text-xs font-semibold text-center hover:border-gold-500/40 transition">
+              Luxury Stay
+            </button>
+            <button onclick="selectCampaign('Weekend Escape')" id="campaign-weekend-escape"
+              class="campaign-btn bg-zinc-900/40 border border-zinc-850 text-zinc-350 rounded-xl px-3 py-3 text-xs font-semibold text-center hover:border-gold-500/40 transition">
+              Weekend Escape
+            </button>
+            <button onclick="selectCampaign('Monsoon Getaway')" id="campaign-monsoon-getaway"
+              class="campaign-btn bg-zinc-900/40 border border-zinc-850 text-zinc-350 rounded-xl px-3 py-3 text-xs font-semibold text-center hover:border-gold-500/40 transition">
+              Monsoon Getaway
+            </button>
+            <button onclick="selectCampaign('Family Retreat')" id="campaign-family-retreat"
+              class="campaign-btn bg-zinc-900/40 border border-zinc-850 text-zinc-350 rounded-xl px-3 py-3 text-xs font-semibold text-center hover:border-gold-500/40 transition">
+              Family Retreat
+            </button>
+            <button onclick="selectCampaign('Anniversary Special')" id="campaign-anniversary-special"
+              class="campaign-btn bg-zinc-900/40 border border-zinc-850 text-zinc-350 rounded-xl px-3 py-3 text-xs font-semibold text-center hover:border-gold-500/40 transition">
+              Anniversary Special
+            </button>
+            <button onclick="selectCampaign('Corporate Offsite')" id="campaign-corporate-offsite"
+              class="campaign-btn bg-zinc-900/40 border border-zinc-850 text-zinc-350 rounded-xl px-3 py-3 text-xs font-semibold text-center hover:border-gold-500/40 transition">
+              Corporate Offsite
+            </button>
+            <button onclick="selectCampaign('Summer Holiday')" id="campaign-summer-holiday"
+              class="campaign-btn bg-zinc-900/40 border border-zinc-850 text-zinc-350 rounded-xl px-3 py-3 text-xs font-semibold text-center hover:border-gold-500/40 transition">
+              Summer Holiday
+            </button>
+            <button onclick="selectCampaign('New Year Celebration')" id="campaign-new-year-celebration"
+              class="campaign-btn bg-zinc-900/40 border border-zinc-850 text-zinc-350 rounded-xl px-3 py-3 text-xs font-semibold text-center hover:border-gold-500/40 transition">
+              New Year
+            </button>
+          </div>
+        </div>
+
+        <!-- PROMPT -->
+        <div class="mb-10 border-t border-zinc-900 pt-6">
+          <h2 class="text-base font-outfit font-bold text-white tracking-wide mb-3">Custom Instructions (Optional)</h2>
+          <textarea id="user-prompt" rows="4" placeholder="e.g. Focus on the pool and lawn views..."
+            class="w-full bg-zinc-900/60 border border-zinc-850 rounded-xl px-5 py-4 text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-gold-500/70 focus:ring-1 focus:ring-gold-500/20 transition resize-none duration-300"></textarea>
+        </div>
+
+        <!-- GENERATE -->
+        <button id="generate-btn" onclick="generate()" disabled
+          class="w-full py-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-black font-bold tracking-wide shadow-lg shadow-gold-900/10 hover:from-gold-400 hover:to-gold-500 transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-20 disabled:pointer-events-none transition duration-300">
+          Initiate Production
+        </button>
+      </div>
+
+      <!-- STEP 3: LOADING -->
+      <div id="step-3" class="step hidden">
+        <div class="flex flex-col items-center justify-center py-16 text-center">
+          <!-- Circular Progress visualizer -->
+          <div class="relative w-32 h-32 flex items-center justify-center mb-8">
+            <div class="absolute inset-0 border-4 border-zinc-900 rounded-full"></div>
+            <div class="absolute inset-0 border-4 border-gold-500 border-t-transparent rounded-full animate-spin"
+              style="animation-duration: 1.5s;"></div>
+            <span id="progress-percentage" class="text-3xl font-outfit font-extrabold text-white">0%</span>
+          </div>
+
+          <h2 id="progress-title" class="text-xl font-outfit font-bold mb-2 text-white tracking-tight">Initializing
+            Generation</h2>
+          <p id="progress-subtitle" class="text-zinc-500 text-sm max-w-sm mb-10 leading-relaxed">Reading property
+            dimensions and preparing campaign creative parameters...</p>
+
+          <!-- Progress Bar Container -->
+          <div class="w-full max-w-md bg-zinc-900 border border-zinc-850 rounded-full h-3 overflow-hidden mb-6">
+            <div id="progress-bar"
+              class="bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 h-full rounded-full transition-all duration-500 ease-out"
+              style="width: 0%"></div>
+          </div>
+
+          <!-- Email Notice Banner -->
+          <div id="email-notice-banner"
+            class="w-full max-w-md border border-gold-500/20 bg-gold-500/5 text-zinc-300 text-xs rounded-xl p-3.5 mb-6 flex items-start gap-3 text-left hidden">
+            <div class="text-lg">📧</div>
+            <div>
+              <p class="font-bold text-gold-400">Processing in Background</p>
+              <p class="mt-0.5 text-zinc-450 leading-relaxed">Once the reel is generated, it will be automatically sent
+                to your StayVista email ID. You can safely close this tab.</p>
+            </div>
+          </div>
+
+          <!-- Console System Log Panel -->
+          <div
+            class="w-full max-w-md text-left bg-zinc-950/80 border border-zinc-900 rounded-2xl p-5 font-mono text-[11px] text-zinc-500 leading-relaxed shadow-2xl">
+            <div class="text-zinc-400 mb-2 border-b border-zinc-900 pb-2 flex justify-between items-center">
+              <span>PIPELINE LOGS</span>
+              <span class="w-2 h-2 rounded-full bg-gold-500 animate-pulse"></span>
+            </div>
+            <div id="log-step-1" class="transition-colors duration-300 flex items-center gap-2">
+              <span id="log-dot-1" class="w-1.5 h-1.5 rounded-full bg-zinc-800"></span>
+              <span id="log-text-1">Analyzing scene assets...</span>
+            </div>
+            <div id="log-step-2" class="transition-colors duration-300 mt-2 flex items-center gap-2">
+              <span id="log-dot-2" class="w-1.5 h-1.5 rounded-full bg-zinc-800"></span>
+              <span id="log-text-2">Formulating media script & titles...</span>
+            </div>
+            <div id="log-step-3" class="transition-colors duration-300 mt-2 flex items-center gap-2">
+              <span id="log-dot-3" class="w-1.5 h-1.5 rounded-full bg-zinc-800"></span>
+              <span id="log-text-3">Enqueuing rendering instructions to server...</span>
+            </div>
+            <div id="log-step-4" class="transition-colors duration-300 mt-2 flex items-center gap-2">
+              <span id="log-dot-4" class="w-1.5 h-1.5 rounded-full bg-zinc-800"></span>
+              <span id="log-text-4">Blending overlays, styling fonts & compiling audio...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: RESULT -->
+      <div id="step-4" class="step hidden transition-all duration-300">
+        <button onclick="goToStep(2)"
+          class="text-xs font-bold tracking-wider text-zinc-500 hover:text-white mb-6 flex items-center gap-2 transition duration-200">
+          ← PRODUCTION STUDIO
+        </button>
+        <h1 class="text-3xl font-outfit font-extrabold mb-1 tracking-tight text-white">Production Complete</h1>
+        <p class="text-zinc-500 text-sm mb-8">Review the generated marketing media below.</p>
+
+        <div id="result-container" class="glass-panel rounded-2xl p-6 mb-8 shadow-2xl relative overflow-hidden">
+          <div id="result-content"></div>
+        </div>
+
+        <button id="download-btn" onclick="downloadResult()"
+          class="w-full py-4 rounded-xl border-2 border-gold-500 text-gold-400 font-bold tracking-wider hover:bg-gold-500/10 active:bg-gold-500/20 transition duration-300 hidden">
+          Download Campaign Assets
+        </button>
+      </div>
+
+    </main>
+
+    <footer class="border-t border-zinc-950 py-6 text-center text-zinc-650 text-xs mt-10">
+      <p>© StayVista Content Generation Studio.</p>
+    </footer>
+
+    <script src="js/brandConfig.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/canvasRenderer.js"></script>
+    <script src="js/app.js"></script>
+  </div>
+</body>
+
+</html>

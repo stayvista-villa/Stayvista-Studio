@@ -1,0 +1,50 @@
+{
+  "stayvista": {
+    "name": "StayVista",
+    "tone": "quiet luxury, curated, exclusive",
+    "style": "cinematic, editorial, premium",
+    "colors": {
+      "primary": "#0E2316",
+      "accent": "#C8A96E",
+      "background": "#0A0A0A",
+      "secondary": "#F5EFE4",
+      "warm": "#C8A96E"
+    }
+  },
+  "vieda": {
+    "name": "Vieda",
+    "tone": "quiet luxury, curated, exclusive",
+    "style": "cinematic, editorial, premium",
+    "colors": {
+      "primary": "#0E2316",
+      "accent": "#C8A96E",
+      "background": "#0A0A0A",
+      "secondary": "#F5EFE4",
+      "warm": "#C8A96E"
+    }
+  },
+  "vaana": {
+    "name": "Vaana",
+    "tone": "quiet luxury, curated, exclusive",
+    "style": "cinematic, editorial, premium",
+    "colors": {
+      "primary": "#0E2316",
+      "accent": "#C8A96E",
+      "background": "#0A0A0A",
+      "secondary": "#F5EFE4",
+      "warm": "#C8A96E"
+    }
+  },
+  "grams": {
+    "name": "Grams",
+    "tone": "quiet luxury, curated, exclusive",
+    "style": "cinematic, editorial, premium",
+    "colors": {
+      "primary": "#0E2316",
+      "accent": "#C8A96E",
+      "background": "#0A0A0A",
+      "secondary": "#F5EFE4",
+      "warm": "#C8A96E"
+    }
+  }
+}
